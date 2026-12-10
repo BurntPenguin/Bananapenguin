@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bananapenguin</title>
+<meta name="claude:search" content="A personal VCE study resource library called bananapenguin. Search and filter links to notes, past exams, videos and practice tools by subject, and add your own links. Yellow and navy look with a penguin holding a banana. Similar to a bookmark manager or study hub.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F8FA; --surface:#FFFFFF; --ink:#1B2A41; --muted:#5A6B80; --line:#D5E1E8;
+  --banana:#F7D547; --banana-ink:#1B2A41; --beak:#E67E22; --chip:#E6EFF4;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121C2B; --surface:#1B2A41; --ink:#F2F6F9; --muted:#9FB0C3; --line:#2E4260;
+    --banana:#F7D547; --banana-ink:#1B2A41; --beak:#F39C4A; --chip:#25384F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121C2B; --surface:#1B2A41; --ink:#F2F6F9; --muted:#9FB0C3; --line:#2E4260;
+  --banana:#F7D547; --banana-ink:#1B2A41; --beak:#F39C4A; --chip:#25384F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+header svg{flex:none;width:92px;height:auto}
+h1{font:600 clamp(2rem,7vw,3rem)/1.05 Fredoka,"Trebuchet MS",system-ui,sans-serif;margin:0;letter-spacing:.01em}
+.tag{margin:6px 0 0;color:var(--muted)}
+.bar{display:flex;gap:10px;margin:26px 0 12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--beak);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:0;background:var(--chip);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--banana);color:var(--banana-ink);font-weight:600}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:2px solid var(--line)}
+li .main{flex:1;min-width:0}
+li a{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+li a:hover{text-decoration:underline;text-decoration-color:var(--beak);text-decoration-thickness:3px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.85rem;color:var(--muted)}
+.meta b{font-weight:600;background:var(--chip);color:var(--ink);padding:1px 9px;border-radius:999px}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.3rem;line-height:1;padding:8px;border-radius:8px}
+.del:hover{color:var(--beak)}
+.empty{padding:28px 4px;color:var(--muted)}
+details{margin-top:30px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:6px 18px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--beak)}
+details[open] summary::before{content:"– "}
+.form{display:grid;gap:12px;padding:4px 0 16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.9rem;color:var(--muted);display:grid;gap:4px}
+.go{border:0;background:var(--banana);color:var(--banana-ink);font:600 1rem Fredoka,system-ui,sans-serif;padding:12px 20px;border-radius:12px;cursor:pointer;justify-self:start}
+.go:hover{filter:brightness(.95)}
+.msg{min-height:1.2em;font-size:.9rem;color:var(--muted);margin:0}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media (max-width:520px){.row{grid-template-columns:1fr}header svg{width:72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 120 130" role="img" aria-label="A penguin holding a banana">
+      <ellipse cx="55" cy="72" rx="38" ry="50" fill="#1B2A41" stroke="#8FA3B8" stroke-width="2"/>
+      <ellipse cx="55" cy="82" rx="25" ry="36" fill="#FFFFFF"/>
+      <circle cx="44" cy="46" r="6" fill="#FFFFFF"/><circle cx="66" cy="46" r="6" fill="#FFFFFF"/>
+      <circle cx="45" cy="47" r="3" fill="#1B2A41"/><circle cx="65" cy="47" r="3" fill="#1B2A41"/>
+      <path d="M48 56 L62 56 L55 68 Z" fill="#E67E22"/>
+      <ellipse cx="42" cy="122" rx="14" ry="6" fill="#E67E22"/><ellipse cx="70" cy="122" rx="14" ry="6" fill="#E67E22"/>
+      <path d="M86 70 Q116 62 112 106 Q108 82 86 86 Z" fill="#F7D547" stroke="#B8962A" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M82 80 Q74 92 88 100" fill="none" stroke="#1B2A41" stroke-width="12" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>bananapenguin</h1>
+      <p class="tag">Every VCE resource you need, one search away.</p>
+    </div>
+  </header>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search by title, subject or type" aria-label="Search resources">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by subject"></div>
+  <p class="count" id="count"></p>
+  <ul id="list"></ul>
+
+  <details id="add">
+    <summary>Add a resource</summary>
+    <div class="form">
+      <label>Title<input id="t" placeholder="e.g. 2024 Methods Exam 1"></label>
+      <label>Link<input id="u" type="url" placeholder="https://"></label>
+      <div class="row">
+        <label>Subject<select id="s"></select></label>
+        <label>Type<select id="k"></select></label>
+      </div>
+      <button class="go" id="save" type="button">Save resource</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+  </details>
+  <p class="foot">Your resources are saved in this browser only, so they won’t appear on another device.</p>
+</div>
+
+<script>
+(function(){
+  var SUBJECTS=["English","Maths","Sciences","Humanities","Languages","Other"];
+  var TYPES=["Notes","Past exam","Video","Practice","Tool"];
+  var KEY="bananapenguin:resources";
+  var seed=[
+    {id:"s1",title:"VCAA – study designs and past exams",url:"https://www.vcaa.vic.edu.au",subject:"Other",type:"Notes"},
+    {id:"s2",title:"Khan Academy – free lessons and practice",url:"https://www.khanacademy.org",subject:"Maths",type:"Video"},
+    {id:"s3",title:"Desmos – graphing calculator",url:"https://www.desmos.com/calculator",subject:"Maths",type:"Tool"}
+  ];
+  var items=[],filter="All";
+  try{var raw=localStorage.getItem(KEY);items=raw?JSON.parse(raw):seed.slice();if(!Array.isArray(items))items=seed.slice();}catch(e){items=seed.slice();}
+
+  var $=function(i){return document.getElementById(i)};
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}}
+  function opts(sel,arr){arr.forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o);});}
+  opts($("s"),SUBJECTS);opts($("k"),TYPES);
+
+  function chips(){
+    var c=$("chips");c.innerHTML="";
+    ["All"].concat(SUBJECTS).forEach(function(s){
+      var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;
+      b.setAttribute("aria-pressed",String(s===filter));
+      b.onclick=function(){filter=s;chips();render();};
+      c.appendChild(b);
+    });
+  }
+  function render(){
+    var q=$("q").value.trim().toLowerCase(),ul=$("list");ul.innerHTML="";
+    var shown=items.filter(function(r){
+      return (filter==="All"||r.subject===filter)&&(!q||(r.title+" "+r.subject+" "+r.type).toLowerCase().indexOf(q)>-1);
+    });
+    $("count").textContent=shown.length+(shown.length===1?" resource":" resources");
+    if(!shown.length){
+      var e=document.createElement("li");e.className="empty";
+      e.textContent=items.length?"Nothing matches. Try a different search or subject.":"No resources yet. Add your first one below.";
+      ul.appendChild(e);return;
+    }
+    shown.forEach(function(r){
+      var li=document.createElement("li"),m=document.createElement("div");m.className="main";
+      var a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=r.title;
+      var meta=document.createElement("div");meta.className="meta";
+      var b1=document.createElement("b");b1.textContent=r.subject;
+      var b2=document.createElement("span");b2.textContent=r.type;
+      meta.appendChild(b1);meta.appendChild(b2);m.appendChild(a);m.appendChild(meta);
+      var d=document.createElement("button");d.type="button";d.className="del";d.textContent="×";d.setAttribute("aria-label","Remove "+r.title);
+      d.onclick=function(){items=items.filter(function(x){return x.id!==r.id});persist();render();};
+      li.appendChild(m);li.appendChild(d);ul.appendChild(li);
+    });
+  }
+  $("q").addEventListener("input",render);
+  $("save").onclick=function(){
+    var t=$("t").value.trim(),u=$("u").value.trim(),msg=$("msg");
+    if(!t){msg.textContent="Add a title so you can find it later.";return;}
+    if(!/^https?:\/\/.+\..+/i.test(u)){msg.textContent="Enter a full link starting with https://";return;}
+    items.unshift({id:"r"+Date.now(),title:t,url:u,subject:$("s").value,type:$("k").value});
+    persist();$("t").value="";$("u").value="";msg.textContent="Saved.";render();
+  };
+  chips();render();
+})();
+</script>
+</body>
+</html>
